@@ -1,11 +1,14 @@
 import Layout from "../components/layout";
+import { SessionProvider } from "next-auth/react";
 
-function MyApp({ Component, pageProps }) {
+export default function App({ Component, pageProps }) {
+  const { session, ...rest } = pageProps;
+
   return (
-    <Layout>
-      <Component {...pageProps} />
-    </Layout>
+    <SessionProvider session={session}>
+      <Layout>
+        <Component {...rest} />
+      </Layout>
+    </SessionProvider>
   );
 }
-
-export default MyApp;

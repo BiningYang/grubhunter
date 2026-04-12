@@ -1,11 +1,17 @@
 import Head from "next/head";
+import { useSession } from "next-auth/react";
 import dbConnect from "../../../middleware/mongodb";
 import { getWishlistLocations } from "../../../mongoose/locations/services";
 import LocationsList from "../../../components/locations-list";
 
 const WishlistPage = ({ locations, userId }) => {
+  const { data: session } = useSession();
   const parsedLocations = JSON.parse(locations);
-  const pageTitle = `${userId}'s Wishlist`;
+
+  const isOwnWishlist =
+    session?.user?.fdlst_private_userId === userId;
+
+  const pageTitle = isOwnWishlist ? "My Wishlist" : "Wishlist";
 
   return (
     <>
@@ -16,7 +22,12 @@ const WishlistPage = ({ locations, userId }) => {
 
       <main style={{ padding: "1rem" }}>
         <h1>{pageTitle}</h1>
-        <LocationsList locations={parsedLocations} />
+
+        {parsedLocations.length === 0 ? (
+          <p>No locations in this wishlist.</p>
+        ) : (
+          <LocationsList locations={parsedLocations} />
+        )}
       </main>
     </>
   );

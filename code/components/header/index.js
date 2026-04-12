@@ -1,20 +1,18 @@
 import Logo from "./logo";
+import AuthElement from "./auth-element";
 
-const Header = () => {
+export default function Header() {
   return (
-    <header
+    <div
       style={{
-        position: "sticky",
-        top: 0,
-        background: "white",
-        padding: "1rem",
-        borderBottom: "1px solid #eee",
-        zIndex: 1,
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        width: "100%",
       }}
     >
       <Logo />
-    </header>
+      <AuthElement />
+    </div>
   );
-};
-
-export default Header;
+}

@@ -1,0 +1,38 @@
+.button {
+  min-width: 120px;
+  height: 35px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.default {
+  background: #f3f4f6;
+  color: #111827;
+  border: 1px solid #d1d5db;
+}
+
+.blue {
+  background: #2563eb;
+  color: white;
+  border: 1px solid #2563eb;
+}
+
+.outline {
+  background: white;
+  color: #111827;
+  border: 1px solid #d1d5db;
+}
+
+.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
